@@ -6,10 +6,9 @@ import { Menu, Search, X } from "lucide-react";
 import { Sidebar } from "@/components/dashboard/Sidebar";
 import { ProfileDropdown } from "@/components/dashboard/ProfileDropdown";
 import { NotificationDropdown } from "@/components/dashboard/NotificationDropdown";
-import { UserProvider, useUser } from "@/context/UserContext";
-import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { useUser } from "@/context/UserContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { NotificationProvider } from "@/context/NotificationContext";
-import { ThemeProvider } from "@/context/ThemeContext";
 
 // ─── Auth guard wrapper ───────────────────────────────────────────────────────
 
@@ -20,7 +19,7 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isLoading && !user) {
-      router.replace("/");
+      router.replace("/login");
     }
   }, [user, isLoading, router]);
 
@@ -129,18 +128,12 @@ import { DataProvider } from "@/context/DataContext";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <UserProvider>
-      <LanguageProvider>
-        <ThemeProvider>
-          <DataProvider>
-            <NotificationProvider>
-              <AuthGuard>
-                <DashboardShell>{children}</DashboardShell>
-              </AuthGuard>
-            </NotificationProvider>
-          </DataProvider>
-        </ThemeProvider>
-      </LanguageProvider>
-    </UserProvider>
+    <DataProvider>
+      <NotificationProvider>
+        <AuthGuard>
+          <DashboardShell>{children}</DashboardShell>
+        </AuthGuard>
+      </NotificationProvider>
+    </DataProvider>
   );
 }

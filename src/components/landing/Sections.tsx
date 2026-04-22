@@ -7,6 +7,7 @@ import {
   GraduationCap, PenSquare, FolderKanban,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useScrolled } from "@/lib/hooks/useScrolled";
 import { cn } from "@/lib/utils";
 
 // ─── FEATURES ─────────────────────────────────────────────────────────────────
@@ -394,6 +395,7 @@ export function HowItWorks() {
 
 export function Footer() {
   const { t } = useLanguage();
+  const scrolled = useScrolled(24);
   return (
     <footer className="border-t border-border/60 bg-background py-10">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col items-center justify-between gap-6 md:flex-row">
@@ -403,13 +405,20 @@ export function Footer() {
           </div>
           <span className="font-semibold">MarHub</span>
         </Link>
-        <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+        <div
+          className={cn(
+            "flex flex-wrap justify-center gap-6 text-sm text-muted-foreground transition-all duration-300 ease-out",
+            scrolled
+              ? "opacity-100 translate-y-0 pointer-events-auto"
+              : "opacity-0 -translate-y-2 pointer-events-none"
+          )}
+          aria-hidden={!scrolled}
+        >
           <a href="#features" className="hover:text-foreground transition-colors">{t.landing.navFeatures}</a>
           <a href="#how-it-works" className="hover:text-foreground transition-colors">{t.landing.navHowItWorks}</a>
           <a href="#for-teachers" className="hover:text-foreground transition-colors">{t.landing.navForTeachers}</a>
           <a href="#for-students" className="hover:text-foreground transition-colors">{t.landing.navForStudents}</a>
         </div>
-        <p className="text-sm text-muted-foreground">© 2026 MarHub. {t.landing.footerRights}</p>
       </div>
     </footer>
   );

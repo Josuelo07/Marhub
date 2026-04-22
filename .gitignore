@@ -1,10 +1,5 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-#pesado y privacidad 
-node_modules
-.next
-.env
-.env.local
 # dependencies
 /node_modules
 /.pnp

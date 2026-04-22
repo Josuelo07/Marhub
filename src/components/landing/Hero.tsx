@@ -1,11 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, Sparkles, BookOpen, ClipboardList, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
+import { useInView } from "@/lib/hooks/useInView";
+import { cn } from "@/lib/utils";
 
 export function Hero() {
   const { t } = useLanguage();
+
+  // Mockup is hidden on load and revealed once it scrolls into view.
+  const { ref: mockupRef, inView: mockupInView } = useInView<HTMLDivElement>({
+    threshold: 0.1,
+    rootMargin: "0px 0px -5% 0px",
+  });
 
   return (
     <section className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
@@ -40,12 +49,12 @@ export function Hero() {
 
         {/* CTAs */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in delay-200">
-          <a href="#auth-section">
+          <Link href="/login">
             <Button size="lg" className="gap-2 px-8 animate-pulse-glow">
               {t.landing.heroCtaPrimary}
               <ArrowRight className="size-4" />
             </Button>
-          </a>
+          </Link>
           <a href="#how-it-works">
             <Button variant="outline" size="lg" className="px-8">
               {t.landing.heroCtaSecondary}
@@ -58,8 +67,11 @@ export function Hero() {
           {t.landing.trustedBy(2400, 180)}
         </p>
 
-        {/* Dashboard preview — realistic MarHub mock */}
-        <div className="relative mt-16 lg:mt-20 mx-auto max-w-5xl animate-fade-in delay-400">
+        {/* Dashboard preview — progressive reveal on scroll */}
+        <div
+          ref={mockupRef}
+          className={cn("reveal relative mt-16 lg:mt-20 mx-auto max-w-5xl", mockupInView && "is-visible")}
+        >
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-background" />
           <div className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-2xl shadow-black/40">
             {/* Browser chrome */}
@@ -88,9 +100,9 @@ export function Hero() {
               {/* Stats row */}
               <div className="grid grid-cols-3 gap-3 mb-5">
                 {[
-                  { Icon: BookOpen,      value: "6",  label: "Clases",       color: "text-primary" },
-                  { Icon: ClipboardList, value: "8",  label: "Pendientes",   color: "text-warning" },
-                  { Icon: Clock,         value: "3",  label: "Urgentes",     color: "text-destructive" },
+                  { Icon: BookOpen,      value: "6", label: "Clases",     color: "text-primary" },
+                  { Icon: ClipboardList, value: "8", label: "Pendientes", color: "text-warning" },
+                  { Icon: Clock,         value: "3", label: "Urgentes",   color: "text-destructive" },
                 ].map((s, i) => (
                   <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-3">
                     <div className={`flex size-8 items-center justify-center rounded-lg bg-secondary ${s.color}`}>
